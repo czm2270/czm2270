@@ -4,7 +4,11 @@
 
 [English](https://github.com/czm2270/czm2270/blob/main/README.en.md) · [Google Scholar](https://scholar.google.com/citations?user=4CJaF6YAAAAJ) · [ORCID](https://orcid.org/0009-0008-2950-2748)
 
-## 近期研究
+## 代表性研究
+
+**EnzCast 酶动力学推理服务 · 南方科技大学**
+
+这项工作的期刊稿于 2026 年 12 月 4 日获 *Advanced Science* 接收，我是第四作者。我开发并部署了团队的推理服务，按预测任务选择模型，用 FastAPI 处理单条查询和 CSV 批量预测，并用 Docker 部署。[个人工作](https://github.com/czm2270/czm2270/tree/main/projects/enzcast) · [预印本](https://doi.org/10.64898/2026.04.28.721430) · [团队代码](https://github.com/Mxc666/EnzCast)
 
 **智能体技能迁移与三维空间理解 · 香港中文大学（深圳）**
 
@@ -13,10 +17,6 @@
 **机器人世界模型 · 圣母大学远程科研**
 
 我把 CausalWorld 推物仿真接到 DreamerV3，改变物体质量和摩擦系数，记录同一起点下的不同轨迹。在第 16 步仍未成功的 157 条校准轨迹上，静态模型预测最终失败的 Brier 分数是 0.2345，读过动作和观测历史的世界模型是 0.1879。只给前 8 步时，静态模型反而更好。[项目说明](https://github.com/czm2270/czm2270/tree/main/projects/robot-world-models) · [三种预测方法的比较](https://github.com/czm2270/czm2270/blob/main/projects/robot-world-models/step-16.md)
-
-**EnzCast 酶动力学推理服务 · 南方科技大学**
-
-我负责把团队的模型做成可用的推理服务：根据预测目标选择模型权重，用 FastAPI 接入单条和 CSV 批量请求，再用 Docker 部署。我是论文第四作者；期刊稿于 2026 年 12 月 4 日获 *Advanced Science* 接收。[个人工作](https://github.com/czm2270/czm2270/tree/main/projects/enzcast) · [预印本](https://doi.org/10.64898/2026.04.28.721430) · [团队代码](https://github.com/Mxc666/EnzCast)
 
 ## 检索与语言模型
 

@@ -4,7 +4,11 @@ I study Data Science and Big Data Technology at the Southern University of Scien
 
 [中文主页](https://github.com/czm2270/czm2270) · [Google Scholar](https://scholar.google.com/citations?user=4CJaF6YAAAAJ) · [ORCID](https://orcid.org/0009-0008-2950-2748)
 
-## Research
+## Selected research
+
+**EnzCast — SUSTech**
+
+I am the fourth author of the EnzCast paper, accepted by *Advanced Science* on December 4, 2026. I built the FastAPI service that selects a model for each prediction target, handles individual queries and CSV batches, and runs in Docker. The preprint uses the earlier EnzCast title. [My contribution](https://github.com/czm2270/czm2270/tree/main/projects/enzcast) · [bioRxiv](https://doi.org/10.64898/2026.04.28.721430) · [Group repository](https://github.com/Mxc666/EnzCast)
 
 **Skill transfer and 3D visual understanding — CUHK-Shenzhen**
 
@@ -13,10 +17,6 @@ I implemented receiver-side skill selection and active probing. At a fixed probe
 **Early failure prediction for robot world models — University of Notre Dame, remote**
 
 I collected 480 CausalWorld trajectories across 96 scenes and built a DreamerV3 pipeline to study the effect of changing object mass and friction. At step 16, 157 calibration trajectories had not yet reached success. On those trajectories, the failure predictor using the model's latent state scored 0.1879 on Brier loss, compared with 0.2345 for a static predictor. The static predictor still did better at step 8. [Experiment and comparison](https://github.com/czm2270/czm2270/blob/main/projects/robot-world-models/step-16.md)
-
-**EnzCast — SUSTech**
-
-I developed and deployed the enzyme kinetics inference service. I organized model selection by prediction target and exposed single-record and batch inference through a FastAPI service packaged with Docker. I am the fourth author of the paper, accepted by *Advanced Science* on December 4, 2026. The linked preprint uses the earlier EnzCast title. [Contribution and publication](https://github.com/czm2270/czm2270/tree/main/projects/enzcast) · [bioRxiv](https://doi.org/10.64898/2026.04.28.721430) · [Group repository](https://github.com/Mxc666/EnzCast)
 
 ## Retrieval and language models
 
