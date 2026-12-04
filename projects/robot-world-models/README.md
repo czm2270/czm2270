@@ -1,11 +1,19 @@
-# 机器人推物任务中的早期失败预测
+# How early can a world model predict a failed push?
 
-2026 年 7–8 月，我在圣母大学 Meng Jiang 教授指导下远程开展了这个项目。机器人刚推了几步，能否从物体的运动判断这次任务最终会不会失败？如果保持初始摆放不变，只改变质量或摩擦，预测又会怎样变化？
+[中文版](README.zh-CN.md)
 
-我把 CausalWorld 推物仿真接到 DreamerV3，在同一起点采集不同物理条件下的轨迹，共 96 个场景、480 条轨迹。模型在预测时可以使用质量和摩擦条件。我比较了两种思路：直接用初始场景和物理条件估计失败概率，或让世界模型看完前几步动作和观测，再根据轨迹表示估计概率。
+I worked on this project remotely with Prof. Meng Jiang at the University of Notre Dame in July and August 2026. I wanted to know how many steps of a robot's motion it takes to tell whether a push will ultimately fail.
 
-在第 16 步尚未完成任务的 157 条校准轨迹上，世界模型给出的失败概率更接近最后的结果。这里比较的是仿真轨迹上的离线预测。[第 16 步的预测结果](step-16.md)
+I connected the CausalWorld pushing simulator to DreamerV3 and collected 480 trajectories across 96 scenes. I kept the initial layout fixed within each comparison and varied the object's mass or friction. I built a predictor that reads the world model's hidden state after the first few actions and observations and estimates the probability of failure. I also used these risk estimates to filter trajectories offline and checked how well the world model could predict 32 steps ahead without receiving new observations. [CausalWorld](https://github.com/rr-learning/CausalWorld) · [DreamerV3](https://github.com/danijar/dreamerv3)
 
-除了提前预测失败，我也用轨迹的风险分数做了离线筛选，并检查模型向前开环预测 32 步时的表现。
+## What the first 16 steps reveal
 
-使用的公开工具：[CausalWorld 仿真环境](https://github.com/rr-learning/CausalWorld) · [DreamerV3 世界模型](https://github.com/danijar/dreamerv3)
+I compared three predictors on the same 157 calibration trajectories where the robot had yet to succeed by step 16. All three predictors knew the mass and friction. They differed in what else they could see.
+
+| Information available to the predictor | Brier score |
+| --- | ---: |
+| Geometry at the start of the trial | 0.2345 |
+| Observation at step 16 | 0.2314 |
+| Frozen Dreamer model's hidden state after step 16 | 0.1879 |
+
+The Brier score is the mean squared difference between the predicted probability of failure and the final outcome (1 for failure, 0 for success). Lower is better. At step 16, the predictor using the motion history scored about 19.9% lower than the one using the initial geometry. At step 8, the initial-geometry predictor still had the lower score.
